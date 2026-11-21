@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useLang } from "../i18n/context";
 import { EASE, SVG_ORIGIN } from "../lib/motion";
 import styles from "./BlueprintK.module.css";
 
@@ -10,13 +11,14 @@ const draw = (index: number) => ({
 
 /** Desenho técnico do símbolo: o K se traça sozinho e o sol acende com um pulso. */
 export function BlueprintK() {
+  const { t } = useLang();
   return (
     <motion.div
       className={styles.panel}
       animate={{ y: [0, -8, 0] }}
       transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
     >
-      <svg viewBox="0 0 520 520" role="img" aria-label="Símbolo da Kuarion Labs">
+      <svg viewBox="0 0 520 520" role="img" aria-label={t.blueprintLabel}>
         <defs>
           <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
             <path d="M26 0H0V26" fill="none" stroke="#1d1d21" strokeWidth="1" />

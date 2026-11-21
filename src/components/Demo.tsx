@@ -1,6 +1,7 @@
 import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { CHAT, type ChatMessage } from "../data/content";
+import type { ChatMessage } from "../data/content";
+import { useLang } from "../i18n/context";
 import { Logo } from "./Logo";
 import { Reveal } from "./ui/Reveal";
 import { SplitTitle } from "./ui/SplitTitle";
@@ -15,6 +16,8 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 /** Conversa de WhatsApp ilustrativa que se escreve sozinha enquanto está visível. */
 export function Demo() {
+  const { t } = useLang();
+  const chat = t.demo.chat;
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.4 });
@@ -31,7 +34,7 @@ export function Demo() {
     async function play() {
       while (!cancelled) {
         setMessages([]);
-        for (const message of CHAT) {
+        for (const message of chat) {
           if (cancelled) return;
           if (message.from === "company") {
             setTyping(true);
@@ -68,18 +71,18 @@ export function Demo() {
       cancelled = true;
       setTyping(false);
     };
-  }, [visible, reduce]);
+  }, [visible, reduce, chat]);
 
   return (
-    <section className="section section--flush" aria-label="Na prática">
+    <section className="section section--flush" aria-label={t.demo.aria}>
       <div className={`container ${styles.grid}`}>
         <div>
           <Reveal>
-            <div className="eyebrow">Na prática</div>
+            <div className="eyebrow">{t.demo.eyebrow}</div>
           </Reveal>
-          <SplitTitle className={styles.title} text="Do problema à solução." />
+          <SplitTitle className={styles.title} text={t.demo.title} />
           <Reveal>
-            <p className={styles.lead}>Você explica o que precisa. A gente cuida do resto.</p>
+            <p className={styles.lead}>{t.demo.lead}</p>
           </Reveal>
         </div>
         <Reveal>
@@ -91,7 +94,7 @@ export function Demo() {
               <span>
                 <b className={styles.name}>Kuarion Labs</b>
                 <em className={typing ? styles.typing : styles.status}>
-                  {typing ? "digitando…" : "online"}
+                  {typing ? t.demo.typing : t.demo.online}
                 </em>
               </span>
             </div>
@@ -109,7 +112,7 @@ export function Demo() {
                 </div>
               ))}
             </div>
-            <small className={styles.note}>Exemplo ilustrativo de conversa</small>
+            <small className={styles.note}>{t.demo.note}</small>
           </div>
         </Reveal>
       </div>

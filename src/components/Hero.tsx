@@ -1,4 +1,5 @@
-import { mailto, SUBJECTS } from "../data/content";
+import { mailto } from "../data/content";
+import { useLang } from "../i18n/context";
 import { BlueprintK } from "./BlueprintK";
 import { MagneticLink } from "./ui/MagneticLink";
 import { Reveal } from "./ui/Reveal";
@@ -6,6 +7,7 @@ import { SplitTitle } from "./ui/SplitTitle";
 import styles from "./Hero.module.css";
 
 export function Hero() {
+  const { t } = useLang();
   return (
     <section className={styles.hero} id="topo">
       <div className={`container ${styles.grid}`}>
@@ -13,22 +15,19 @@ export function Hero() {
           <SplitTitle
             as="h1"
             className={styles.title}
-            text="Conte o problema. Receba a solução."
+            text={t.hero.title}
             delay={1}
             onMount
           />
           <Reveal delay={1.6}>
-            <p className={styles.lead}>
-              Sites, sistemas e aplicativos completos, e IA que tira trabalho manual da sua
-              operação. Você entende, usa e fica com tudo.
-            </p>
+            <p className={styles.lead}>{t.hero.lead}</p>
           </Reveal>
           <Reveal delay={1.8} className={styles.actions}>
-            <MagneticLink className="btn" href={mailto(SUBJECTS.problem)}>
-              Descrever meu problema
+            <MagneticLink className="btn" href={mailto(t.subjects.problem)}>
+              {t.hero.cta}
             </MagneticLink>
             <MagneticLink className="btn btn--ghost" href="#servicos">
-              Ver como funciona
+              {t.hero.how}
             </MagneticLink>
           </Reveal>
         </div>

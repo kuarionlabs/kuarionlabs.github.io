@@ -1,4 +1,5 @@
-import { SERVICES, type ServiceIcon } from "../data/content";
+import type { ServiceIcon } from "../data/content";
+import { useLang } from "../i18n/context";
 import { Reveal } from "./ui/Reveal";
 import { SplitTitle } from "./ui/SplitTitle";
 import { Tilt } from "./ui/Tilt";
@@ -11,15 +12,16 @@ const ICONS: Record<ServiceIcon, string> = {
 };
 
 export function Services() {
+  const { t } = useLang();
   return (
-    <section className="section" id="servicos" aria-label="Serviços">
+    <section className="section" id="servicos" aria-label={t.services.aria}>
       <div className="container">
         <Reveal>
-          <div className="eyebrow">Desenvolvimento de software e sistemas</div>
+          <div className="eyebrow">{t.services.eyebrow}</div>
         </Reveal>
-        <SplitTitle className="title" text="Feito do jeito que o seu negócio precisa." />
+        <SplitTitle className="title" text={t.services.title} />
         <div className={styles.cards}>
-          {SERVICES.map((service, i) => (
+          {t.services.items.map((service, i) => (
             <Reveal key={service.id} delay={i * 0.11}>
               <Tilt className={styles.card}>
                 <svg

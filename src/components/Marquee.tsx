@@ -1,11 +1,12 @@
-import { MARQUEE_WORDS } from "../data/content";
+import { useLang } from "../i18n/context";
 import styles from "./Marquee.module.css";
 
 function Track() {
+  const { t } = useLang();
   return (
     <div className={styles.track}>
       {[0, 1].map((copy) =>
-        MARQUEE_WORDS.map((word) => (
+        t.marquee.map((word) => (
           <span key={`${copy}-${word}`} className={styles.item}>
             <span className={styles.word}>{word}</span>
             <i className={styles.dot}>●</i>
