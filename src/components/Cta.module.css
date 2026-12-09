@@ -1,26 +1,76 @@
 .cta {
-  text-align: center;
+  position: relative;
+  padding: clamp(92px, 12vw, 168px) 0 clamp(76px, 9vw, 120px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 56% 68% at 50% 100%, rgba(232, 130, 26, 0.22), transparent 68%),
+    #000000;
 }
 
-.title {
-  max-width: 900px;
-  margin: 0 auto 36px;
-  font-size: clamp(40px, 7.4vw, 108px);
-  font-weight: 600;
-  line-height: 1;
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px 48px;
+}
+
+.heading {
+  margin: 0 0 18px;
+  font-size: clamp(50px, 8.2vw, 124px);
+  line-height: 0.92;
   letter-spacing: -0.055em;
 }
 
-.button {
-  padding: 20px 38px;
-  font-size: 18px;
+.bold {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
 }
 
-.note {
-  margin: 22px 0 0;
+.accent {
+  display: block;
+  font-weight: 300;
+  color: var(--sun);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.button {
+  padding: 18px 34px;
+  font-size: 16px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
   color: var(--muted);
 }
 
-.note a:hover {
+.links a {
   color: var(--ink);
+  border-bottom: 1px solid rgba(244, 243, 239, 0.24);
+  padding-bottom: 2px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--sun);
+  border-color: var(--sun);
 }

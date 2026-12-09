@@ -1,55 +1,101 @@
-.cards {
+.band {
+  position: relative;
+  padding: clamp(64px, 8vw, 112px) 0 clamp(76px, 10vw, 132px);
+  background: var(--sun);
+  color: #09090b;
+  overflow: hidden;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(9, 9, 11, 0.84);
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 0 clamp(44px, 6vw, 76px);
+  padding: 6px 0 18px;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.16);
+}
+
+.track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 28px;
+  padding-right: 28px;
+  animation: slide 32s linear infinite;
+}
+
+.word {
+  font-size: clamp(46px, 7vw, 104px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  color: #09090b;
+}
+
+.slash {
+  font-size: clamp(42px, 6.2vw, 90px);
+  font-weight: 200;
+  color: rgba(9, 9, 11, 0.42);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 14px;
-  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3.6vw, 48px);
 }
 
-.cards > * {
-  display: flex;
+.item {
+  padding-top: 22px;
+  border-top: 1px solid rgba(9, 9, 11, 0.24);
 }
 
-.card {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 280px;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--surface);
-}
-
-.cards > :first-child .card {
-  border-color: #3a2a14;
-  background: linear-gradient(160deg, #1c1710, var(--surface) 70%);
-}
-
-.icon {
-  width: 64px;
-  height: 64px;
-  margin-bottom: 56px;
+.index {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(9, 9, 11, 0.84);
 }
 
 .name {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 2.4vw, 32px);
-  font-weight: 600;
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 700;
   letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: #09090b;
 }
 
 .text {
   margin: 0;
-  color: var(--muted);
   font-size: 16px;
+  line-height: 1.5;
+  color: rgba(9, 9, 11, 0.78);
 }
 
 @media (max-width: 860px) {
-  .cards {
+  .grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .card {
-    min-height: 200px;
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
   }
 }

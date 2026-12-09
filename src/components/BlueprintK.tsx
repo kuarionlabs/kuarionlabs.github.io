@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useLang } from "../i18n/context";
 import { EASE, SVG_ORIGIN } from "../lib/motion";
 import styles from "./BlueprintK.module.css";
@@ -12,11 +12,12 @@ const draw = (index: number) => ({
 /** Desenho técnico do símbolo: o K se traça sozinho e o sol acende com um pulso. */
 export function BlueprintK() {
   const { t } = useLang();
+  const reduce = useReducedMotion();
   return (
     <motion.div
       className={styles.panel}
-      animate={{ y: [0, -8, 0] }}
-      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      animate={reduce ? undefined : { y: [0, -6, 0] }}
+      transition={reduce ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }}
     >
       <svg viewBox="0 0 520 520" role="img" aria-label={t.blueprintLabel}>
         <defs>
@@ -59,18 +60,20 @@ export function BlueprintK() {
           r="39"
           fill="#E8821A"
         />
-        <motion.circle
-          style={SVG_ORIGIN}
-          initial={{ scale: 1, opacity: 0 }}
-          animate={{ scale: [1, 2.1], opacity: [0.7, 0] }}
-          transition={{ duration: 2.6, delay: 2.6, repeat: Infinity, ease: "easeOut" }}
-          cx="357"
-          cy="286"
-          r="39"
-          fill="none"
-          stroke="#E8821A"
-          strokeWidth="2"
-        />
+        {!reduce && (
+          <motion.circle
+            style={SVG_ORIGIN}
+            initial={{ scale: 1, opacity: 0 }}
+            animate={{ scale: [1, 2.1], opacity: [0.7, 0] }}
+            transition={{ duration: 2.6, delay: 2.6, repeat: Infinity, ease: "easeOut" }}
+            cx="357"
+            cy="286"
+            r="39"
+            fill="none"
+            stroke="#E8821A"
+            strokeWidth="2"
+          />
+        )}
       </svg>
     </motion.div>
   );

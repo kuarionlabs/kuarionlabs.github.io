@@ -4,7 +4,6 @@ import type { ChatMessage } from "../data/content";
 import { useLang } from "../i18n/context";
 import { Logo } from "./Logo";
 import { Reveal } from "./ui/Reveal";
-import { SplitTitle } from "./ui/SplitTitle";
 import styles from "./Demo.module.css";
 
 interface Shown extends ChatMessage {
@@ -20,8 +19,10 @@ export function Demo() {
   const chat = t.demo.chat;
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { amount: 0.4 });
-  const [messages, setMessages] = useState<Shown[]>([]);
+  const visible = useInView(ref, { amount: 0.2 });
+  const [messages, setMessages] = useState<Shown[]>(() =>
+    chat.length > 0 ? [{ ...chat[0], shown: chat[0].text }] : [],
+  );
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {
@@ -74,14 +75,16 @@ export function Demo() {
   }, [visible, reduce, chat]);
 
   return (
-    <section className="section section--flush" aria-label={t.demo.aria}>
+    <section className={styles.section} aria-label={t.demo.aria}>
       <div className={`container ${styles.grid}`}>
         <div>
           <Reveal>
-            <div className="eyebrow">{t.demo.eyebrow}</div>
+            <h2 className={styles.heading}>
+              <span className={styles.bold}>{t.demo.titleBold}</span>
+              <span className={styles.accent}>{t.demo.titleAccent}</span>
+            </h2>
           </Reveal>
-          <SplitTitle className={styles.title} text={t.demo.title} />
-          <Reveal>
+          <Reveal delay={0.08}>
             <p className={styles.lead}>{t.demo.lead}</p>
           </Reveal>
         </div>

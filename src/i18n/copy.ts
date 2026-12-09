@@ -1,90 +1,174 @@
-import type { ChatMessage, Service, Step } from "../data/content";
+import {
+  PROJECTS_BASE,
+  type ChatMessage,
+  type Commitment,
+  type Project,
+  type ProjectBase,
+  type Service,
+  type Step,
+} from "../data/content";
 
 export type Lang = "pt" | "en";
+
+function buildProjects(subtitles: Record<ProjectBase["id"], string>): readonly Project[] {
+  return PROJECTS_BASE.map((p) => ({ ...p, subtitle: subtitles[p.id] }));
+}
 
 export interface Copy {
   /** Valor do atributo lang do <html>. */
   htmlLang: string;
   meta: { title: string; description: string };
   skip: string;
-  header: { brandLabel: string; contact: string; switchLabel: string };
+  header: { brandLabel: string; navLabel: string; contact: string; switchLabel: string };
   subjects: { problem: string; waitlist: string };
   hero: { title: string; lead: string; cta: string; how: string };
   blueprintLabel: string;
-  marquee: readonly string[];
-  services: { aria: string; eyebrow: string; title: string; items: readonly Service[] };
-  demo: {
+  services: {
     aria: string;
     eyebrow: string;
-    title: string;
+    strip: readonly string[];
+    items: readonly Service[];
+  };
+  projects: {
+    aria: string;
+    eyebrow: string;
+    titleBold: string;
+    titleAccent: string;
+    lead: string;
+    pauseLabel: string;
+    playLabel: string;
+    items: readonly Project[];
+  };
+  demo: {
+    aria: string;
+    titleBold: string;
+    titleAccent: string;
     lead: string;
     typing: string;
     online: string;
     note: string;
     chat: readonly ChatMessage[];
   };
-  process: { aria: string; eyebrow: string; title: string; steps: readonly Step[] };
-  commitments: { aria: string; eyebrow: string; title: string; items: readonly string[] };
-  courses: { aria: string; pill: string; title: string; button: string };
-  cta: { aria: string; title: string; button: string; note: string };
-  footer: string;
+  process: {
+    aria: string;
+    titleBold: string;
+    titleAccent: string;
+    subtitle: string;
+    steps: readonly Step[];
+  };
+  commitments: {
+    aria: string;
+    titleBold: string;
+    titleAccent: string;
+    subtitle: string;
+    items: readonly Commitment[];
+  };
+  courses: {
+    aria: string;
+    pill: string;
+    titleBold: string;
+    titleAccent: string;
+    button: string;
+  };
+  cta: {
+    aria: string;
+    titleBold: string;
+    titleAccent: string;
+    button: string;
+    note: string;
+  };
+  footer: {
+    description: string;
+    navTitle: string;
+    home: string;
+    projects: string;
+    services: string;
+    process: string;
+    contact: string;
+    serviceTitle: string;
+    serviceLine1: string;
+    serviceLine2: string;
+    serviceLine3: string;
+    contactTitle: string;
+    rights: string;
+    madeBefore: string;
+    madeAfter: string;
+  };
 }
 
 const pt: Copy = {
   htmlLang: "pt-BR",
   meta: {
-    title: "Kuarion Labs | Desenvolvimento de software e sistemas sob medida",
+    title: "Kuarion Labs | Software sob medida, Machine Learning e IA",
     description:
-      "Desenvolvimento de software e sistemas sob medida: sites, aplicativos e IA aplicada. Atendimento remoto para Presidente Prudente, Curitiba e qualquer lugar.",
+      "Desenvolvimento de software sob medida, sistemas, aplicativos, Machine Learning e IA aplicada. Atendimento remoto para Presidente Prudente/SP, Curitiba/PR e qualquer lugar.",
   },
   skip: "Pular para o conteúdo",
   header: {
     brandLabel: "Kuarion Labs, início",
+    navLabel: "Navegação principal",
     contact: "Fale conosco",
     switchLabel: "Idioma",
   },
   subjects: {
-    problem: "Quero descrever meu problema",
-    waitlist: "Lista de espera dos cursos",
+    problem: "Olá! Quero descrever um problema da minha empresa",
+    waitlist: "Olá! Quero entrar na lista de espera dos cursos",
   },
   hero: {
     title: "Conte o problema. Receba a solução.",
-    lead: "Sites, sistemas e aplicativos completos, e IA que tira trabalho manual da sua operação. Você entende, usa e fica com tudo.",
+    lead: "Sistemas sob medida, aplicativos, Machine Learning e IA para tirar trabalho manual da sua empresa.",
     cta: "Descrever meu problema",
-    how: "Ver como funciona",
+    how: "Ver projetos",
   },
   blueprintLabel: "Símbolo da Kuarion Labs",
-  marquee: ["Software", "Inteligência artificial", "Cursos"],
   services: {
     aria: "Serviços",
-    eyebrow: "Desenvolvimento de software e sistemas",
-    title: "Feito do jeito que o seu negócio precisa.",
+    eyebrow: "Especialidades",
+    strip: [
+      "sistemas sob medida",
+      "machine learning",
+      "aplicativos",
+      "visão computacional",
+      "IA aplicada",
+      "cursos",
+    ],
     items: [
       {
         id: "software",
-        icon: "software",
         title: "Software sob medida",
-        text: "Sites, sistemas, aplicativos e plataformas completos, do zero ao ar. Chega de adaptar seu negócio a sistemas prontos.",
+        text: "Sistemas completos de gestão, aplicativos, áreas do cliente e sites feitos para substituir planilhas e processos manuais.",
       },
       {
         id: "ai",
-        icon: "ai",
-        title: "IA aplicada",
-        text: "Uma tarefa chata do seu time, resolvida de verdade. Começamos com um teste pequeno e você vê o resultado.",
+        title: "Machine Learning e IA",
+        text: "Automação de leitura de documentos, previsão de demanda e faltas, visão computacional e assistentes integrados ao dia a dia da empresa.",
       },
       {
         id: "courses",
-        icon: "courses",
         title: "Aulas e cursos",
-        text: "Capacite seu time ou comece em tecnologia. Aprender fazendo, com projeto real.",
+        text: "Capacite sua equipe ou comece em tecnologia aprendendo na prática, com projeto real.",
       },
     ],
   },
+  projects: {
+    aria: "Projetos entregues",
+    eyebrow: "Projetos",
+    titleBold: "Projetos",
+    titleAccent: "no ar.",
+    lead: "Alguns sites públicos que desenvolvemos. Além deles, também construímos sistemas internos, aplicativos e soluções de Machine Learning e IA para empresas.",
+    pauseLabel: "Pausar movimento",
+    playLabel: "Retomar movimento",
+    items: buildProjects({
+      humani7: "Clínica de neurodesenvolvimento e comportamento em Taubaté",
+      anajuliavet: "Clínica veterinária da Dra. Ana Júlia Takaki em Presidente Venceslau",
+      danielmonteiro: "Portfólio de pesquisa e desenvolvimento de software",
+    }),
+  },
   demo: {
     aria: "Na prática",
-    eyebrow: "Na prática",
-    title: "Do problema à solução.",
-    lead: "Você explica o que precisa. A gente cuida do resto.",
+    titleBold: "na",
+    titleAccent: "prática",
+    lead: "Do problema à solução. Você explica o que trava na sua rotina e a gente desenha e constrói o sistema.",
     typing: "digitando…",
     online: "online",
     note: "Exemplo ilustrativo de conversa",
@@ -114,98 +198,164 @@ const pt: Copy = {
     ],
   },
   process: {
-    aria: "Como funciona",
-    eyebrow: "Como funciona",
-    title: "Da sua ideia ao sistema no ar.",
+    aria: "Processo",
+    titleBold: "como",
+    titleAccent: "funciona",
+    subtitle: "Da sua ideia ao sistema funcionando no dia a dia.",
     steps: [
-      { title: "Conversa", text: "Você conta o desafio e a gente desenha a solução." },
-      { title: "Desenho", text: "Sua ideia ganha forma logo no começo." },
-      { title: "Entregas", text: "Novidades a cada etapa, no seu ritmo." },
-      { title: "Lançamento", text: "Seguimos com você depois de entrar no ar." },
+      {
+        title: "Conversa",
+        text: "Você explica o gargalo da operação e definimos exatamente o que precisa ser feito.",
+      },
+      {
+        title: "Desenho",
+        text: "Montamos as primeiras telas cedo para você testar e ajustar antes de programar tudo.",
+      },
+      {
+        title: "Entregas",
+        text: "Você recebe versões funcionando ao longo do projeto, sem surpresa no final.",
+      },
+      {
+        title: "Lançamento",
+        text: "Colocamos no ar e seguimos com você no suporte e nas próximas evoluções.",
+      },
     ],
   },
   commitments: {
-    aria: "Por que a Kuarion",
-    eyebrow: "Por que a Kuarion",
-    title: "Tranquilidade do começo ao fim.",
+    aria: "Garantias",
+    titleBold: "sem",
+    titleAccent: "surpresas",
+    subtitle: "Clique em qualquer ponto para ver como trabalhamos.",
     items: [
-      "Prazo e valor claros desde o início",
-      "Você acompanha cada etapa",
-      "Código e documentação entregues a você",
-      "Dados protegidos (LGPD)",
-      "Suporte depois da entrega",
+      {
+        title: "Prazo e valor claros desde o início",
+        detail: "Você aprova o plano com etapas, datas e valor fechado antes de começarmos o desenvolvimento.",
+      },
+      {
+        title: "Você acompanha cada etapa funcionando",
+        detail: "Nada de sumir por meses: você testa o sistema real a cada entrega parcial.",
+      },
+      {
+        title: "O sistema é seu (código e documentação entregues)",
+        detail: "Você não fica refém da nossa empresa nem preso a mensalidade de licença para usar o que pagou para construir.",
+      },
+      {
+        title: "Dados protegidos (LGPD)",
+        detail: "Controle de acesso, criptografia e boas práticas para manter os dados da sua empresa e dos seus clientes seguros.",
+      },
+      {
+        title: "Suporte depois da entrega",
+        detail: "Acompanhamos o sistema depois do lançamento para corrigir imprevistos e ajudar sua equipe no uso diário.",
+      },
     ],
   },
   courses: {
     aria: "Cursos",
     pill: "Em breve",
-    title: "Cursos de programação e IA.",
+    titleBold: "cursos de",
+    titleAccent: "programação e IA",
     button: "Entrar na lista",
   },
   cta: {
     aria: "Contato",
-    title: "O que você quer colocar no ar?",
-    button: "Descrever meu problema",
-    note: "Respondemos com um plano para resolver.",
+    titleBold: "vamos",
+    titleAccent: "construir?",
+    button: "Chamar no WhatsApp",
+    note: "Conversa inicial gratuita e sem compromisso para entender seu problema e te passar um plano com prazo e valor.",
   },
-  footer: "Atendimento remoto para qualquer lugar, inclusive Presidente Prudente e Curitiba",
+  footer: {
+    description:
+      "Desenvolvimento de software sob medida, sistemas completos, aplicativos, Machine Learning e IA aplicada.",
+    navTitle: "Navegação",
+    home: "Início",
+    projects: "Projetos",
+    services: "Especialidades",
+    process: "Como funciona",
+    contact: "Contato",
+    serviceTitle: "Atendimento",
+    serviceLine1: "100% remoto, para qualquer lugar",
+    serviceLine2: "Presidente Prudente/SP e Curitiba/PR",
+    serviceLine3: "Segunda a sexta, 9h às 18h",
+    contactTitle: "Contato",
+    rights: "Kuarion Labs. Todos os direitos reservados.",
+    madeBefore: "Desenvolvido com",
+    madeAfter: "pela",
+  },
 };
 
 const en: Copy = {
   htmlLang: "en-US",
   meta: {
-    title: "Kuarion Labs | Custom software and systems development",
+    title: "Kuarion Labs | Custom software, Machine Learning and AI",
     description:
-      "Custom software and systems development: websites, apps and applied AI. Remote service for clients anywhere, from Brazil.",
+      "Custom software, systems, apps, Machine Learning and applied AI. Remote service for clients anywhere, from Brazil.",
   },
   skip: "Skip to content",
   header: {
     brandLabel: "Kuarion Labs, home",
+    navLabel: "Main navigation",
     contact: "Contact us",
     switchLabel: "Language",
   },
   subjects: {
-    problem: "I want to describe my problem",
-    waitlist: "Courses waitlist",
+    problem: "Hi! I want to describe a problem we need to solve",
+    waitlist: "Hi! I want to join the courses waitlist",
   },
   hero: {
     title: "Tell us the problem. Get the solution.",
-    lead: "Complete websites, systems and apps, plus AI that takes manual work off your operation. You understand it, use it and keep everything.",
+    lead: "Custom systems, apps, Machine Learning and AI built to take manual work off your team's plate.",
     cta: "Describe my problem",
-    how: "See how it works",
+    how: "See our work",
   },
   blueprintLabel: "Kuarion Labs symbol",
-  marquee: ["Software", "Artificial intelligence", "Courses"],
   services: {
     aria: "Services",
-    eyebrow: "Software and systems development",
-    title: "Built the way your business needs it.",
+    eyebrow: "Specialties",
+    strip: [
+      "custom systems",
+      "machine learning",
+      "mobile apps",
+      "computer vision",
+      "applied AI",
+      "courses",
+    ],
     items: [
       {
         id: "software",
-        icon: "software",
         title: "Custom software",
-        text: "Complete websites, systems, apps and platforms, from scratch to launch. No more bending your business around off-the-shelf tools.",
+        text: "Complete management systems, mobile apps, client portals and websites built to replace spreadsheets and manual routines.",
       },
       {
         id: "ai",
-        icon: "ai",
-        title: "Applied AI",
-        text: "One tedious task your team does, actually solved. We start with a small test and you see the result.",
+        title: "Machine Learning & AI",
+        text: "Automated document reading, demand and no-show forecasting, computer vision and assistants integrated into daily operations.",
       },
       {
         id: "courses",
-        icon: "courses",
         title: "Classes and courses",
-        text: "Train your team or start in tech. Learn by doing, with a real project.",
+        text: "Train your team or start in tech by building a real project from scratch.",
       },
     ],
   },
+  projects: {
+    aria: "Delivered projects",
+    eyebrow: "Projects",
+    titleBold: "Live",
+    titleAccent: "work.",
+    lead: "A few public sites we built. Beyond websites, we also develop internal systems, apps, and Machine Learning & AI solutions for businesses.",
+    pauseLabel: "Pause motion",
+    playLabel: "Resume motion",
+    items: buildProjects({
+      humani7: "Neurodevelopment and behavior clinic in Taubaté, Brazil",
+      anajuliavet: "Veterinary clinic by Dr. Ana Júlia Takaki in Presidente Venceslau",
+      danielmonteiro: "Personal research and software development portfolio",
+    }),
+  },
   demo: {
     aria: "In practice",
-    eyebrow: "In practice",
-    title: "From problem to solution.",
-    lead: "You explain what you need. We take care of the rest.",
+    titleBold: "in",
+    titleAccent: "practice",
+    lead: "From problem to solution. You explain what slows your team down and we design and build the system.",
     typing: "typing…",
     online: "online",
     note: "Illustrative conversation example",
@@ -239,41 +389,89 @@ const en: Copy = {
     ],
   },
   process: {
-    aria: "How it works",
-    eyebrow: "How it works",
-    title: "From your idea to a live system.",
+    aria: "Process",
+    titleBold: "how it",
+    titleAccent: "works",
+    subtitle: "From your idea to a live system running every day.",
     steps: [
-      { title: "Conversation", text: "You tell us the challenge and we design the solution." },
-      { title: "Design", text: "Your idea takes shape right from the start." },
-      { title: "Deliveries", text: "Progress at every stage, at your pace." },
-      { title: "Launch", text: "We stay with you after you go live." },
+      {
+        title: "Conversation",
+        text: "You explain the bottleneck and we define exactly what needs to be built.",
+      },
+      {
+        title: "Design",
+        text: "We put the first screens in your hands early so you can test and adjust before full build.",
+      },
+      {
+        title: "Deliveries",
+        text: "You get working builds along the way, with no last-minute surprises.",
+      },
+      {
+        title: "Launch",
+        text: "We ship it live and stay with you for support and next iterations.",
+      },
     ],
   },
   commitments: {
-    aria: "Why Kuarion",
-    eyebrow: "Why Kuarion",
-    title: "Peace of mind from start to finish.",
+    aria: "Guarantees",
+    titleBold: "no",
+    titleAccent: "surprises",
+    subtitle: "Click any point to see how we work.",
     items: [
-      "Clear deadline and price from the start",
-      "You follow every stage",
-      "Code and documentation delivered to you",
-      "Data protection (LGPD)",
-      "Support after delivery",
+      {
+        title: "Clear deadline and price from the start",
+        detail: "You approve the full plan with stages, dates and fixed pricing before we start coding.",
+      },
+      {
+        title: "You follow every working stage",
+        detail: "No disappearing for months: you test the real working system at each milestone.",
+      },
+      {
+        title: "You own the system (code and docs delivered)",
+        detail: "No vendor lock-in and no recurring license fees to use what you paid to build.",
+      },
+      {
+        title: "Data protection (LGPD)",
+        detail: "Access controls, encryption and sound security practices to protect your business and client data.",
+      },
+      {
+        title: "Support after delivery",
+        detail: "We stay around after launch to handle edge cases and help your team adopt the system.",
+      },
     ],
   },
   courses: {
     aria: "Courses",
     pill: "Coming soon",
-    title: "Programming and AI courses.",
+    titleBold: "courses on",
+    titleAccent: "coding and AI",
     button: "Join the waitlist",
   },
   cta: {
     aria: "Contact",
-    title: "What do you want to put online?",
-    button: "Describe my problem",
-    note: "We reply with a plan to solve it.",
+    titleBold: "let's",
+    titleAccent: "build?",
+    button: "Chat on WhatsApp",
+    note: "Free initial chat with no strings attached to understand your problem and send a clear plan with timeline and pricing.",
   },
-  footer: "Remote service anywhere in the world, based in Brazil",
+  footer: {
+    description:
+      "Custom software, complete systems, mobile apps, Machine Learning and applied AI.",
+    navTitle: "Navigation",
+    home: "Home",
+    projects: "Projects",
+    services: "Specialties",
+    process: "How it works",
+    contact: "Contact",
+    serviceTitle: "Availability",
+    serviceLine1: "100% remote, worldwide",
+    serviceLine2: "Based in Brazil (PR / SP)",
+    serviceLine3: "Monday to Friday, 9am to 6pm BRT",
+    contactTitle: "Contact",
+    rights: "Kuarion Labs. All rights reserved.",
+    madeBefore: "Built with",
+    madeAfter: "by",
+  },
 };
 
 export const COPY: Record<Lang, Copy> = { pt, en };

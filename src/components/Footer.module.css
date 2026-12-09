@@ -1,18 +1,161 @@
 .footer {
-  padding: 0 0 36px;
-  font-size: 13px;
-  color: #77736c;
+  border-top: 1px solid var(--line);
+  background: #060607;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.row {
+.top {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr 1fr 1.15fr;
+  gap: clamp(32px, 4vw, 56px);
+  padding: clamp(56px, 7vw, 88px) 0 clamp(44px, 5vw, 64px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.logo {
+  height: 26px;
+  width: auto;
+}
+
+.description {
+  max-width: 34ch;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.colTitle {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.list a:hover {
+  color: var(--ink);
+}
+
+.contactLink {
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 243, 239, 0.24);
+  text-underline-offset: 4px;
+}
+
+.contactLink:hover {
+  text-decoration-color: var(--sun);
+}
+
+.icon {
+  flex: none;
+  color: var(--sun);
+}
+
+.hours {
+  margin-top: 14px;
+  color: rgba(156, 152, 144, 0.78);
+}
+
+.bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-top: 26px;
+  gap: 20px 32px;
+  padding: 26px 0 38px;
   border-top: 1px solid var(--line);
+  font-size: 13px;
 }
 
-.footer a:hover {
+.rights {
+  margin: 0;
+  color: rgba(156, 152, 144, 0.75);
+}
+
+.credit {
+  text-align: right;
+}
+
+.made {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink);
+}
+
+.made a {
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 243, 239, 0.4);
+  text-underline-offset: 4px;
+}
+
+.made a:hover {
+  color: var(--sun);
+  text-decoration-color: var(--sun);
+}
+
+.heart {
+  color: var(--sun);
+}
+
+.creditLinks {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.creditLinks a {
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 243, 239, 0.25);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.creditLinks a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .credit {
+    text-align: left;
+  }
 }

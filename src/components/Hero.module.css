@@ -2,45 +2,94 @@
   position: relative;
   display: grid;
   align-items: center;
-  /* O teto evita que o hero estique sem limite quando o robô de busca usa uma janela altíssima. */
-  min-height: min(calc(100svh - 64px), 900px);
-  padding: 30px 0 60px;
+  min-height: 100svh;
+  padding: 104px 0 64px;
+  overflow: hidden;
+  background: #000000;
+}
+
+/* Luz cinematográfica reativa ao cursor + halo âmbar atrás do BlueprintK */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      600px circle at var(--mx, 72%) var(--my, 46%),
+      rgba(232, 130, 26, 0.18),
+      transparent 64%
+    ),
+    radial-gradient(ellipse 50% 56% at 76% 48%, rgba(232, 130, 26, 0.14), transparent 70%);
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 239, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 239, 0.04) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse 74% 68% at 58% 46%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 58% 46%, #000 0%, transparent 78%);
 }
 
 .grid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
 
 .title {
-  margin: 0 0 22px;
-  font-size: clamp(40px, 6.6vw, 96px);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
+  margin: 0 0 24px;
+  font-size: clamp(44px, 6.8vw, 102px);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
 }
 
 .lead {
-  max-width: 440px;
-  margin: 0 0 32px;
-  color: var(--muted);
-  font-size: clamp(17px, 1.6vw, 21px);
+  max-width: 46ch;
+  margin: 0 0 34px;
+  color: rgba(244, 243, 239, 0.78);
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 24px;
+}
+
+.secondary {
+  font-size: 15px;
+  color: var(--muted);
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(244, 243, 239, 0.24);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.secondary:hover {
+  color: var(--ink);
+  border-color: var(--sun);
 }
 
 @media (max-width: 860px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .hero {
+    min-height: auto;
+    padding: 96px 0 56px;
   }
 
-  .hero {
-    padding-top: 10px;
+  .grid {
+    grid-template-columns: 1fr;
   }
 }

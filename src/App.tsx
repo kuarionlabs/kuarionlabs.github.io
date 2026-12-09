@@ -6,17 +6,17 @@ import { Demo } from "./components/Demo";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { useLang } from "./i18n/context";
-import { Marquee } from "./components/Marquee";
 import { Process } from "./components/Process";
 import { ProgressBar } from "./components/ProgressBar";
+import { Projects } from "./components/Projects";
 import { Services } from "./components/Services";
+import { useLang } from "./i18n/context";
 
 export default function App() {
   const { t } = useLang();
   return (
     <>
-      <a className="skip" href="#servicos">
+      <a className="skip" href="#projetos">
         {t.skip}
       </a>
       <Curtain />
@@ -24,7 +24,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
+        <Projects />
         <Services />
         <Demo />
         <Process />
