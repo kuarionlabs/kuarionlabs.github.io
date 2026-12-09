@@ -26,10 +26,10 @@ export function Footer() {
                 <a href="#topo">{t.footer.home}</a>
               </li>
               <li>
-                <a href="#projetos">{t.footer.projects}</a>
+                <a href="#servicos">{t.footer.services}</a>
               </li>
               <li>
-                <a href="#servicos">{t.footer.services}</a>
+                <a href="#projetos">{t.footer.projects}</a>
               </li>
               <li>
                 <a href="#processo">{t.footer.process}</a>

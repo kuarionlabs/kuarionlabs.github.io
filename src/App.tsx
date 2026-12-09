@@ -16,7 +16,7 @@ export default function App() {
   const { t } = useLang();
   return (
     <>
-      <a className="skip" href="#projetos">
+      <a className="skip" href="#servicos">
         {t.skip}
       </a>
       <Curtain />
@@ -24,8 +24,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Projects />
         <Services />
+        <Projects />
         <Demo />
         <Process />
         <Commitments />

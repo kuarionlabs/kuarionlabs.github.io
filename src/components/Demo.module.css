@@ -2,7 +2,8 @@
   position: relative;
   padding: clamp(84px, 10vw, 144px) 0;
   overflow: hidden;
-  background: #000000;
+  border-block: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .grid {

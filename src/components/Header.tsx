@@ -38,11 +38,11 @@ export function Header() {
         </a>
 
         <nav className={styles.nav} aria-label={t.header.navLabel}>
-          <a className={styles.navLink} href="#projetos">
-            {t.projects.eyebrow}
-          </a>
           <a className={styles.navLink} href="#servicos">
             {t.services.aria}
+          </a>
+          <a className={styles.navLink} href="#projetos">
+            {t.projects.eyebrow}
           </a>
           <a className={styles.navLink} href="#processo">
             {t.process.aria}
