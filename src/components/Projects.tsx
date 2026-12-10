@@ -179,8 +179,11 @@ export function Projects() {
                   />
                 </div>
                 <div className={styles.caption}>
-                  <span className={styles.name}>{project.title}</span>
-                  <span className={styles.domain}>{project.domain}</span>
+                  <div className={styles.captionRow}>
+                    <span className={styles.name}>{project.title}</span>
+                    <span className={styles.domain}>{project.domain}</span>
+                  </div>
+                  <span className={styles.subtitle}>{project.subtitle}</span>
                 </div>
               </a>
             ))}
@@ -231,8 +234,11 @@ export function Projects() {
                   />
                 </div>
                 <div className={styles.caption}>
-                  <span className={styles.name}>{project.title}</span>
-                  <span className={styles.domain}>{project.domain}</span>
+                  <div className={styles.captionRow}>
+                    <span className={styles.name}>{project.title}</span>
+                    <span className={styles.domain}>{project.domain}</span>
+                  </div>
+                  <span className={styles.subtitle}>{project.subtitle}</span>
                 </div>
               </a>
             ))}

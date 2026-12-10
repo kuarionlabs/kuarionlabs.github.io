@@ -56,8 +56,8 @@ export const PROJECTS_BASE: readonly ProjectBase[] = [
   {
     id: "anajuliavet",
     title: "AJ Clínica Veterinária",
-    domain: "anajuliavet.pages.dev",
-    url: "https://anajuliavet.pages.dev/",
+    domain: "anajuliavet.com.br",
+    url: "https://anajuliavet.com.br/",
     image: "/projetos/anajuliavet.webp",
   },
   {

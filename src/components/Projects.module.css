@@ -62,7 +62,7 @@
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(350px, 44vw, 520px);
+  height: clamp(370px, 46vw, 540px);
   overflow: hidden;
   background: radial-gradient(
     ellipse 58% 64% at 50% 42%,
@@ -174,11 +174,23 @@
 
 .caption {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 0 4px;
+}
+
+.captionRow {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
-  padding: 0 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .name {
