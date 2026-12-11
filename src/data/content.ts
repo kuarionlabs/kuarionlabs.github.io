@@ -49,8 +49,8 @@ export const PROJECTS_BASE: readonly ProjectBase[] = [
   {
     id: "humani7",
     title: "Instituto Humani7",
-    domain: "humani7.pages.dev",
-    url: "https://humani7.pages.dev/",
+    domain: "humani7.com.br",
+    url: "https://www.humani7.com.br/",
     image: "/projetos/humani7.webp",
   },
   {
